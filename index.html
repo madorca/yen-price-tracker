@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일본 전자제품 가격 비교 | 맥 미니 · 맥 스튜디오 · 에어팟 · RTX 5090</title>
+<style>:root {
+  font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: #162b3c; --ink: #172d3d; --muted: #5d6a75; --line: #dfe5e9;
+  --red: #e4452c; --green: #007862; font-synthesis: none;
+  font-variant-numeric: tabular-nums; letter-spacing: -.035em;
+}
+* { box-sizing: border-box }
+body,h1,h2,h3,p,dl,dd { margin:0 }
+body { min-width: 305px; background: #fff; word-break: keep-all }
+a,button,input,select { color:inherit; font:inherit; letter-spacing: inherit }
+a { text-decoration:none; font-weight:700; font-size:14px }
+a:hover { text-decoration:underline }
+button,select,summary,label:has([type=checkbox]) { cursor:pointer }
+button { background:transparent; border:0; padding:0; font-weight:700 }
+button:hover { filter: brightness(1.18) }
+:focus-visible { outline:3px solid #3389f5; outline-offset:3px }
+.wrap { width: min(1080px,92%); margin:0 auto }
+header { border-bottom:1px solid var(--line) }
+.top,.hero,.toolbar,.switches,.brand,.meta,.filters,.dialogHead,.actions,.refs,nav,#settings,.model {
+  display:flex; align-items:center
+}
+.top,.hero,.toolbar,.meta,.filters,.dialogHead { justify-content: space-between }
+.top { height:72px; color:var(--muted) }
+.brand { gap:10px; font-size:21px; font-weight:800; color:var(--ink); letter-spacing:-.06em }
+.brand svg { width:32px }
+.hero { min-height:179px; padding:26px 0 22px; gap:8px }
+h1 { font-size:clamp(28px,3.48vw,46px); line-height:1.28; font-weight:850; letter-spacing:-.07em }
+h1 span { color:var(--red); margin-left:3px }
+.hero p { margin-top:12px; color:var(--muted); font-size:16px; line-height:1.55 }
+.travel { width:32%; margin-right:8px }
+.toolbar { color:#fff; background:var(--ink); border-radius:14px; padding:14px 26px; min-height:74px }
+#settings { gap:12px; min-height:42px; letter-spacing:0; border-radius:5px }
+#fx { font-size:18px }
+#cost { font-size:14px; color:#d1dde6; padding-left:15px; border-left:1px solid #647480; font-weight:500 }
+.switches { gap:26px }
+.switches label { display:flex; gap:9px; align-items:center; font-size:15px; font-weight:600 }
+input[type=checkbox] {
+  appearance:none; position:relative; border-radius:16px; width:39px; height:23px; background:#71808b;
+  margin:0; cursor:pointer
+}
+input[type=checkbox]:checked { background:#ff684a }
+input[type=checkbox]::before { content:''; width:17px; height:17px; border-radius:50%; background:white; position:absolute; top:3px; left:3px }
+input[type=checkbox]:checked::before { left:19px }
+.meta { color:var(--muted); font-size:13px; margin:11px 4px 32px; line-height:1.6 }
+.meta b { font-weight:500 }
+#trends { margin:0 0 30px; scroll-margin-top:20px }
+.trend-top,.chart-head,.chart-axis,.trend-foot,#ranges { display:flex; align-items:center; gap:10px }
+.trend-top { margin-bottom:14px; gap:18px }
+.trend-top h2 { font-size:21px; letter-spacing:-.05em }
+#trend-model { flex:1; max-width:420px; min-width:0; height:40px; border:1px solid #c8d3db; border-radius:8px; padding-left:12px }
+#ranges { margin-left:auto; gap:3px; border-radius:9px; background:#eff3f6; padding:3px }
+#ranges button { font-size:14px; border-radius:7px; padding:8px 14px; color:var(--muted) }
+#ranges [aria-pressed=true] { color:white; background:var(--ink) }
+.chart-pair { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+.chart-pair article { min-width:0; padding:15px 22px 14px; border:1px solid var(--line); border-radius:14px }
+.market-jp { --series:#df462b }
+.market-kr { --series:#176dab }
+.chart-head,.chart-axis,.trend-foot { justify-content:space-between; font-size:13px; color:var(--muted) }
+.chart-head h3 { font-size:14px; margin:0; color:var(--series) }
+.chart-head h3::before { content:''; display:inline-block; width:9px; height:9px; border-radius:100%; background:currentColor; margin-right:7px }
+.chart-head strong { font-size:25px; color:var(--ink); letter-spacing:-.035em }
+.chart-head+.chart-head { margin-top:6px; align-items:baseline }
+.plot { position:relative; height:76px; margin:5px 4px; color:var(--series) }
+.plot svg { width:100%; height:100%; overflow:visible }
+.plot circle { fill:white; stroke:currentColor; stroke-width:2.5 }
+.plot i { position:absolute; top:0; bottom:0; border-left:1px dashed currentColor; opacity:.5 }
+.plot input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:crosshair; margin:0 }
+.plot:focus-within { outline:2px solid #3389f5; outline-offset:4px }
+.chart-axis { font-size:12px; gap:4px }
+.trend-foot { margin:9px 3px 0; flex-wrap:wrap }
+.show-trend { font-size:14px; float:right; color:#225580; padding:2px 0 }
+@media(max-width:850px) {
+  .trend-top { flex-wrap:wrap; gap:10px }
+  #trend-model { order:3; flex-basis:100%; max-width:none }
+  .chart-pair article { padding:14px }
+  #ranges button { padding:7px 10px; font-size:13px }
+}
+@media(max-width:680px) {
+  .chart-pair { grid-template-columns:1fr; gap:9px }
+  .trend-top h2 { font-size:17px }
+  .plot { height:60px }
+  .chart-head strong { font-size:21px }
+  .chart-axis,.trend-foot { font-size:11px; gap:3px }
+  .chart-head { font-size:12px }
+  #ranges button { padding:7px 6px; font-size:12px }
+  #ranges { gap:1px }
+  .chart-pair article { padding:12px 15px }
+}
+.dates { margin-top:10px; font-size:13px; color:var(--muted) }
+.stale { color:#a13f12 }
+.filters { gap:12px; margin-bottom:17px }
+nav { gap:6px; flex-wrap:wrap }
+nav button { padding:10px 16px; font-size:15px; border-radius:24px; background:#f1f4f6; white-space:nowrap; color:#415261 }
+nav button:hover { background:#e2ebef; filter:none }
+nav button[aria-pressed=true] { background:var(--ink); color:white }
+nav span { margin-left:6px; font-size:13px; opacity:.76; font-weight:500 }
+select { padding:8px 6px; font-size:14px; border:1px solid transparent; background:white; font-weight:600 }
+.columns { display:grid; grid-template-columns:minmax(0,1fr) 18% 18% 19% 38px; align-items:center; text-align:right; padding:0 18px }
+.columns>:first-child { text-align:left }
+.heading { background:#f4f6f8; color:#54616f; height:48px; font-size:14px; font-weight:600; border-top:2px solid var(--ink) }
+.heading>:first-child { padding-left:44px }
+summary { min-height:91px; font-size:17px; font-weight:700; list-style:none; line-height:1.4; letter-spacing:-.02em }
+summary::-webkit-details-marker { display:none }
+details { border-bottom:1px solid var(--line) }
+details[open] { background:#f8fafb }
+summary:hover { background:#f6f8fa }
+.model { gap:19px; padding:16px 0; min-width:0 }
+.model i { color:#788894; font-size:15px; font-weight:500; font-style:normal; letter-spacing:.02em; min-width:25px }
+.model b { font-size:17px; line-height:1.45; letter-spacing:-.04em }
+small { display:block; font-weight:500; color:var(--muted); font-size:13px; margin-top:4px; overflow-wrap:anywhere }
+.delta { color:var(--green); font-size:19px; font-weight:800 }
+.delta small { color:inherit; font-weight:700 }
+.loss { color:#c23c26 }
+.kr { font-weight:500; color:#4c5864 }
+.arrow { width:10px; height:10px; border-bottom:2px solid #7f8e9a; border-right:2px solid #7f8e9a; transform:rotate(45deg); justify-self:end; margin:-4px 4px 0 0 }
+details[open] .arrow { transform:rotate(225deg); margin-top:4px }
+.info { display:grid; grid-template-columns: 1fr 1fr; padding:6px 62px 32px; gap:10%; font-size:15px }
+h3 { margin:12px 0; font-size:17px }
+dl { display:grid; grid-template-columns:1fr auto; row-gap:9px; line-height:1.5 }
+dt { color:var(--muted) }
+dd { text-align:right; font-weight:600 }
+dt:last-of-type,dd:last-child { border-top:1px solid var(--line); padding-top:12px; font-weight:700; color:var(--ink) }
+form label { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; font-size:15px }
+input[type=number] { width:48%; padding:9px 8px; border:1px solid #bbc7d1; border-radius:6px; background:white; text-align:right; font-weight:600; letter-spacing:0 }
+.actions { gap:10px; margin-top:17px }
+.actions button { flex:1; border-radius:8px; min-height:42px; padding:8px; border:1px solid #c5ced6; font-size:14px }
+.actions [type=submit] { color:white; background:var(--ink); border-color:var(--ink) }
+.refs { flex-wrap:wrap; gap:18px; margin-top:18px }
+.refs a { color:#225580; font-size:14px }
+footer { margin:36px 0 60px; font-size:14px; color:var(--muted); line-height:1.7 }
+footer h2 { color:var(--ink); font-size:18px; margin-bottom:8px }
+footer p+p { margin-top:6px }
+dialog { padding:25px; width:min(420px,94%); border:0; border-radius:18px; color:var(--ink) }
+dialog::backdrop { background:rgb(10 28 45 / 52%) }
+.dialogHead { margin-bottom:22px }
+.dialogHead h2 { font-size:22px }
+#close { font-size:28px; width:36px }
+@media(max-width:900px) {
+  nav button { padding:9px 11px; font-size:14px }
+  .toolbar { padding:10px 18px }
+  .switches { gap:15px }
+  .columns { padding:0 10px; grid-template-columns:minmax(0,1fr) 19% 18% 19% 28px }
+  .heading>:first-child { padding-left:31px }
+  .model { gap:6px }
+  .model b,summary { font-size:15px }
+  .delta { font-size:16px }
+  .info { padding:8px 28px 26px; gap:6% }
+}
+@media(max-width:760px) {
+  .top { height:56px }
+  .brand { font-size:17px; gap:7px }
+  .brand svg { width:26px }
+  .top a { font-size:12px }
+  .hero { min-height:0; padding:28px 0 19px }
+  .hero p { font-size:14px; margin-top:6px }
+  .travel { display:none }
+  .toolbar { flex-direction:column; align-items:stretch; gap:10px; padding:6px 16px 16px }
+  #settings { border-bottom:1px solid #466072; padding:9px 0 12px; border-radius:0; gap:8px }
+  #fx { font-size:16px }
+  #cost { margin-left:auto; padding-left:0; border:0; font-size:13px }
+  .switches { justify-content:space-between }
+  .switches label { font-size:13px; gap:6px }
+  input[type=checkbox] { width:34px; height:20px }
+  input[type=checkbox]::before { width:14px; height:14px }
+  input[type=checkbox]:checked::before { left:17px }
+  .meta { align-items:start; flex-direction:column; font-size:12px; margin:9px 0 19px }
+  .filters { flex-direction:column; align-items:stretch; gap:2px; margin-bottom:2px }
+  nav { display:grid; grid-template-columns:auto auto auto auto auto; gap:3px }
+  nav button { font-size:clamp(11px,3.4vw,14px); padding:10px 2px }
+  nav span { display:none }
+  select { margin-left:auto; font-size:13px }
+  .heading { display:none }
+  #rows { border-top:2px solid var(--ink) }
+  summary.columns { padding:16px 4px; grid-template-columns:1fr 1fr 1fr; grid-template-rows:auto auto; row-gap:14px; text-align:left }
+  .model { grid-column:1/4; grid-row:1; padding:0 16px 0 0; gap:5px; align-items:flex-start }
+  .model i { min-width:20px; font-size:13px; line-height:1.8 }
+  .model b { font-size:16px }
+  .arrow { grid-column:3; grid-row:1 }
+  small { font-size:12px; margin-top:2px }
+  .jp,.kr,.delta { font-size:clamp(12px,3.65vw,16px); grid-row:2; align-self:start; letter-spacing:-.04em }
+  .jp::before,.kr::before,.delta::before { display:block; font-weight:500; color:var(--muted); font-size:12px; margin-bottom:4px }
+  .jp::before { content:'일본 구매 비용' }
+  .kr::before { content:'한국 가격' }
+  .delta::before { content:'가격 차이' }
+  .kr { text-align:center }
+  .delta { text-align:right }
+  .info { grid-template-columns:1fr; gap:16px; padding:0 14px 24px; font-size:14px }
+  form label { font-size:14px }
+  .refs { gap:13px }
+  dialog { padding:18px }
+}
+@media(max-width:365px) { h1 { font-size:24px } .switches { gap:4px } .toolbar { padding-inline:10px } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#ed492f"/><path stroke="white" stroke-width="2.8" stroke-linecap="round" fill="none" d="M11 9l7 10 7-10M18 19v9m-6-9h12m-12 5h12"/></svg>일본 쇼핑 계산기</div>
+    <a href="https://japantem.com/" target="_blank" rel="noopener noreferrer">재팬템 원본 ↗</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div><h1>일본에서 사면 얼마나 쌀까<span>?</span></h1>
+      <p>한국 가격과 세금·수수료를 반영한 일본 구매 비용을 비교하세요.</p>
+    </div>
+    <svg class="travel" viewBox="0 0 342 122" aria-hidden="true">
+      <circle cx="234" cy="58" r="48" fill="#f54a2c"/>
+      <path d="M27 110Q99 77 142 34L166 34Q201 68 289 110Z" fill="#1c3447"/>
+      <path d="M111 62Q134 44 142 34H166L190 56L176 54L181 66L155 54L148 69L145 54L120 71L125 59Z" fill="#fff"/>
+      <path d="M27 110L115 73L86 94L140 72L124 90L155 75L140 110Z" fill="#456782"/>
+      <path d="M184 77q24-38 60-12q28-23 50 0q9-1 20 12Z" fill="#f8fafb"/>
+      <path d="M35 50h57M48 41h63M0 113h334" stroke="#b2c4ce" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="#fff" stroke="#172b3b" stroke-width="2" stroke-linejoin="round">
+        <path d="M9 86H240q36 0 62 19q3 5-5 5H9"/>
+        <path d="M242 86q19 1 38 9h-26Z" fill="#172b3b"/>
+        <path d="M118 86v24M19 89v20M127 89h8v16h-8Z"/>
+      </g>
+      <path d="M9 103h283" stroke="#f54a2c" stroke-width="4"/>
+      <path d="M30 95h80m35 0h88" stroke="#1b354e" stroke-dasharray="8 5" stroke-width="6"/>
+      <path d="M263 24l17 1 20-15q6-4 10-2l-12 16 15-1 7-6h4l-3 10 3 9h-4l-7-6-15-1 12 16q-4 1-10-2l-20-15-17 1q-8-3 0-5" fill="#1c3447" transform="rotate(-21 300 26)"/>
+    </svg>
+  </div>
+  <section aria-label="계산 조건" class="toolbar">
+    <button id="settings" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="20" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m5 0h10M2 17h11m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+      <span id="fx"></span><span id="cost"></span>
+    </button>
+    <div class="switches">
+      <label><input type="checkbox" id="refund" checked>애플 면세</label>
+      <label><input type="checkbox" id="gpuRefund">그래픽카드 면세</label>
+    </div>
+  </section>
+  <div class="meta"><span id="stamp"></span><span>가격 확인 <b id="checked"></b> · 애플 공식가 / 그래픽카드 온라인 최저가</span></div>
+  <section id="trends" aria-labelledby="trend-title">
+    <div class="trend-top">
+      <h2 id="trend-title">모델별 가격 추이</h2>
+      <select id="trend-model" aria-label="가격 추이 모델"></select>
+      <div id="ranges" aria-label="조회 기간" role="group">
+        <button data-days="7">7일</button><button data-days="30" aria-pressed="true">30일</button>
+        <button data-days="90">90일</button><button data-days="0">전체</button>
+      </div>
+    </div>
+    <div class="chart-pair"></div>
+    <div class="trend-foot"><span id="period"></span><span>환율·면세 적용 전 판매가 기준</span></div>
+  </section>
+  <section aria-label="제품 비교">
+    <div class="filters">
+      <nav aria-label="제품군" id="filter"></nav>
+      <select id="sort" aria-label="정렬">
+        <option value="save">절약액 높은 순</option><option value="pct">할인율 높은 순</option><option value="total">일본 비용 낮은 순</option>
+      </select>
+    </div>
+    <div class="columns heading"><span>제품과 사양</span><span>일본 구매 비용</span><span>한국 가격</span><span>가격 차이</span></div>
+    <div id="rows"></div>
+  </section>
+  <footer>
+    <h2>계산 기준</h2>
+    <p>제품 한 개를 휴대 반입하는 경우의 추정치입니다. 각 행을 열면 계산 내역과 가격 출처를 보고, 직접 확인한 가격을 적용할 수 있습니다. 수정한 가격은 이 창에서만 유지됩니다.</p>
+    <p>면세 선택 시 일본 세금 포함가의 10/110을 빼고, 카드 수수료는 환급 전 가격에 적용합니다. 일본 애플스토어 또는 면세 불가 매장이라면 면세를 끄세요. 온라인 최저가는 매장 가격·재고·환급을 보장하지 않습니다.</p>
+    <p>재팬템 방식에 따라 환급 전 금액의 미화 800달러 초과분에 맥 10%, 에어팟 15%를 가정합니다. 그래픽카드는 기타 품목으로 15%를 가정하며 설정에서 변경할 수 있습니다. 여러 물품을 합산하거나 통관 환율이 다르면 실제 세액이 달라집니다.</p>
+    <div class="refs">
+      <a href="https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=829&amp;mi=2837" target="_blank" rel="noreferrer">관세청 안내 ↗</a>
+      <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6559.htm" target="_blank" rel="noreferrer">일본 국세청 안내 ↗</a>
+      <a href="https://github.com/fawazahmed0/exchange-api" target="_blank" rel="noreferrer">환율 출처 ↗</a>
+    </div>
+  </footer>
+</main>
+<dialog aria-labelledby="settingsTitle">
+  <form id="options">
+    <div class="dialogHead"><h2 id="settingsTitle">환율과 수수료</h2><button id="close" type="button" aria-label="닫기">×</button></div>
+    <label>100엔당 원화<input id="yen100" type="number" min="100" max="5000" step="any" required></label>
+    <label>1달러당 원화<input id="usd" type="number" min="500" max="5000" step="any" required></label>
+    <label>카드 수수료 (%)<input id="card" type="number" min="0" max="20" step="any" required></label>
+    <label>그래픽카드 예상 세율 (%)<input id="gpuTax" type="number" min="0" max="100" step="any" required></label>
+    <div class="actions"><button type="reset">기본값 복원</button><button type="submit">적용하기</button></div>
+  </form>
+</dialog>
+<script type="application/json" id="daily-prices">{"MHQK4":{"jp":{"value":149800,"date":"2026.12.28"},"kr":{"value":1499000,"date":"2026.12.28"}},"MHQL4":{"jp":{"value":185800,"date":"2026.12.28"},"kr":{"value":1839000,"date":"2026.12.28"}},"MHQM4":{"jp":{"value":221800,"date":"2026.12.28"},"kr":{"value":2179000,"date":"2026.12.28"}},"MHQV4":{"jp":{"value":311800,"date":"2026.12.28"},"kr":{"value":3029000,"date":"2026.12.28"}},"MHQN4":{"jp":{"value":299800,"date":"2026.12.28"},"kr":{"value":2990000,"date":"2026.12.28"}},"MHQU4":{"jp":{"value":569800,"date":"2026.12.28"},"kr":{"value":5540000,"date":"2026.12.28"}},"MHL64":{"jp":{"value":419800,"date":"2026.12.28"},"kr":{"value":4290000,"date":"2026.12.28"}},"MHQJ4":{"jp":{"value":653800,"date":"2026.12.28"},"kr":{"value":6500000,"date":"2026.12.28"}},"MHL74":{"jp":{"value":949800,"date":"2026.12.28"},"kr":{"value":9490000,"date":"2026.12.28"}},"MKFW4":{"jp":{"value":23800,"date":"2026.12.28"},"kr":{"value":199000,"date":"2026.12.28"}},"MKFT4":{"jp":{"value":27800,"date":"2026.12.28"},"kr":{"value":229000,"date":"2026.12.28"}},"MFHP4":{"jp":{"value":42800,"date":"2026.12.28"},"kr":{"value":369000,"date":"2026.12.28"}},"MHWK4":{"jp":{"value":89800,"date":"2026.12.28"},"kr":{"value":849000,"date":"2026.12.28"}},"GV-N5090AORUS M-32GD":{"jp":{"value":1347999,"date":"2026.12.28"},"kr":{"value":11650000,"date":"2026.12.28"}},"GV-N5090GAMING OC-32GD":{"jp":{"value":1368000,"date":"2026.12.28"},"kr":{"value":11490000,"date":"2026.12.28"}},"TUF-RTX5090-O32G-GAMING":{"jp":{"value":1400000,"date":"2026.12.28"},"kr":{"value":12189990,"date":"2026.12.28"}},"ROG-ASTRAL-RTX5090-O32G-GAMING":{"jp":{"value":1506800,"date":"2026.12.28"},"kr":{"value":12741000,"date":"2026.12.28"}}}</script>
+<script type="application/json" id="price-history">{"MHQK4":{"2026.12.27":{"jp":149800,"kr":1499000},"2026.12.28":{"jp":149800,"kr":1499000}},"MHQL4":{"2026.12.27":{"jp":185800,"kr":1839000},"2026.12.28":{"jp":185800,"kr":1839000}},"MHQM4":{"2026.12.27":{"jp":221800,"kr":2179000},"2026.12.28":{"jp":221800,"kr":2179000}},"MHQV4":{"2026.12.27":{"jp":311800,"kr":3029000},"2026.12.28":{"jp":311800,"kr":3029000}},"MHQN4":{"2026.12.27":{"jp":299800,"kr":2990000},"2026.12.28":{"jp":299800,"kr":2990000}},"MHQU4":{"2026.12.27":{"jp":569800,"kr":5540000},"2026.12.28":{"jp":569800,"kr":5540000}},"MHL64":{"2026.12.27":{"jp":419800,"kr":4290000},"2026.12.28":{"jp":419800,"kr":4290000}},"MHQJ4":{"2026.12.27":{"jp":653800,"kr":6500000},"2026.12.28":{"jp":653800,"kr":6500000}},"MHL74":{"2026.12.27":{"jp":949800,"kr":9490000},"2026.12.28":{"jp":949800,"kr":9490000}},"MKFW4":{"2026.12.27":{"jp":23800,"kr":199000},"2026.12.28":{"jp":23800,"kr":199000}},"MKFT4":{"2026.12.27":{"jp":27800,"kr":229000},"2026.12.28":{"jp":27800,"kr":229000}},"MFHP4":{"2026.12.27":{"jp":42800,"kr":369000},"2026.12.28":{"jp":42800,"kr":369000}},"MHWK4":{"2026.12.27":{"jp":89800,"kr":849000},"2026.12.28":{"jp":89800,"kr":849000}},"GV-N5090AORUS M-32GD":{"2026.12.27":{"jp":1347999,"kr":11650000},"2026.12.28":{"jp":1347999,"kr":11650000}},"GV-N5090GAMING OC-32GD":{"2026.12.27":{"jp":1368000,"kr":11490000},"2026.12.28":{"jp":1368000,"kr":11490000}},"TUF-RTX5090-O32G-GAMING":{"2026.12.27":{"jp":1400000,"kr":12189990},"2026.12.28":{"jp":1400000,"kr":12189990}},"ROG-ASTRAL-RTX5090-O32G-GAMING":{"2026.12.27":{"jp":1506800,"kr":12741000},"2026.12.28":{"jp":1506800,"kr":12741000}}}</script>
+<script>"use strict";
+(() => {
+  // src/catalog.ts
+  var checked = "2026.12.27";
+  var groups = { mini: "맥 미니", studio: "맥 스튜디오", pods: "에어팟", gpu: "RTX 5090" };
+  function mac(group2, sku, chip, cpu, gpu, ram, disk, jp, kr) {
+    const key = chip.toLowerCase().replace(" ", "-");
+    const path = "/shop/buy-mac/mac-" + group2 + "/" + key;
+    const memory = ram + "gb";
+    const ssd = disk.toLowerCase();
+    const config = ram + "GB " + disk;
+    return {
+      group: group2,
+      sku,
+      jp,
+      kr,
+      name: `${groups[group2]} ${chip} · ${config}`,
+      spec: `CPU ${cpu}코어 · GPU ${gpu}코어`,
+      search: `Mac ${group2 === "mini" ? "mini" : "Studio"} ${chip} ${config}`,
+      jpLink: `https://www.apple.com/jp${path}-チップ-${cpu}コアcpu-${gpu}コアgpu-${memory}-のメモリ-${ssd}-のストレージ`,
+      krLink: `https://www.apple.com/kr${path}-칩-${cpu}코어-cpu-${gpu}코어-gpu-${memory}-메모리-${ssd}-저장-장치`
+    };
+  }
+  function pods(sku, name, spec, search, page, jp, kr) {
+    const path = "/shop/buy-airpods/airpods-" + page;
+    return {
+      group: "pods",
+      sku,
+      name,
+      spec,
+      search,
+      jp,
+      kr,
+      jpLink: "https://www.apple.com/jp" + path,
+      krLink: "https://www.apple.com/kr" + path
+    };
+  }
+  function card(sku, brand, jpCode, krCode, jp, kr) {
+    return {
+      group: "gpu",
+      sku,
+      name: "RTX 5090 · " + brand,
+      spec: "GDDR7 32GB",
+      search: sku,
+      jp,
+      kr,
+      jpLink: "https://kakaku.com/item/" + jpCode + "/",
+      krLink: "https://prod.danawa.com/info/?pcode=" + krCode
+    };
+  }
+  var models = [
+    mac("mini", "MHQK4", "M6", 12, 12, 16, "256GB", 149800, 1499e3),
+    mac("mini", "MHQL4", "M6", 12, 12, 16, "512GB", 185800, 1839e3),
+    mac("mini", "MHQM4", "M6", 12, 12, 24, "512GB", 221800, 2179e3),
+    mac("mini", "MHQV4", "M6", 12, 12, 32, "1TB", 311800, 3029e3),
+    mac("mini", "MHQN4", "M5 Pro", 15, 16, 24, "512GB", 299800, 299e4),
+    mac("mini", "MHQU4", "M5 Pro", 18, 20, 64, "1TB", 569800, 554e4),
+    mac("studio", "MHL64", "M5 Max", 18, 32, 36, "512GB", 419800, 429e4),
+    mac("studio", "MHQJ4", "M5 Max", 18, 40, 64, "1TB", 653800, 65e5),
+    mac("studio", "MHL74", "M5 Ultra", 30, 64, 96, "1TB", 949800, 949e4),
+    pods("MKFW4", "에어팟 5", "USB-C 충전 케이스", "AirPods 5", "5", 23800, 199e3),
+    pods("MKFT4", "에어팟 5 · 무선 충전", "무선 충전 케이스", "AirPods 5 MKFT4", "5", 27800, 229e3),
+    pods("MFHP4", "에어팟 프로 3", "기본 모델", "AirPods Pro 3", "pro-3", 42800, 369e3),
+    pods("MHWK4", "에어팟 맥스 2", "미드나이트 · 전 색상 동일가", "AirPods Max 2", "max-2", 89800, 849e3),
+    card("GV-N5090AORUS M-32GD", "GIGABYTE AORUS MASTER", "K0001693612", 75184274, 1347999, 1165e4),
+    card("GV-N5090GAMING OC-32GD", "GIGABYTE GAMING OC", "K0001673954", 75184280, 1368e3, 1149e4),
+    card("TUF-RTX5090-O32G-GAMING", "ASUS TUF Gaming OC", "K0001693053", 75374006, 14e5, 12189990),
+    card("ROG-ASTRAL-RTX5090-O32G-GAMING", "ASUS ROG Astral OC", "K0001673758", 75373898, 1506800, 12741e3)
+  ];
+
+  // src/prices.ts
+  var sides = ["jp", "kr"];
+  var dueDate = (now = /* @__PURE__ */ new Date()) => now.toISOString().slice(0, 10).replaceAll("-", ".");
+  function seed(items) {
+    return Object.fromEntries(items.map((m) => [m.sku, {
+      jp: { value: m.jp, date: checked },
+      kr: { value: m.kr, date: checked }
+    }]));
+  }
+  function priceDate(book2, m) {
+    const { jp, kr } = book2[m.sku];
+    return [jp.date, kr.date].sort()[0];
+  }
+  function applyPrices(items, book2) {
+    for (const m of items) {
+      m.jp = book2[m.sku].jp.value;
+      m.kr = book2[m.sku].kr.value;
+    }
+  }
+  function amount(raw) {
+    const price = typeof raw === "string" && /^\d+$/.test(raw) ? Number(raw) : raw;
+    if (typeof price === "number" && Number.isSafeInteger(price) && price > 0) return price;
+  }
+  function validPrice(price) {
+    return Boolean(price && amount(price.value) && /^\d{4}\.\d\d\.\d\d$/.test(price.date));
+  }
+  function mergeBook(book2, incoming, day = dueDate()) {
+    for (const sku of Object.keys(book2)) {
+      for (const side of sides) {
+        const next = incoming?.[sku]?.[side];
+        if (!validPrice(next)) continue;
+        if (next.date >= book2[sku][side].date && next.date <= day)
+          book2[sku][side] = { value: Number(next.value), date: next.date };
+      }
+    }
+    return book2;
+  }
+
+  // src/estimate.ts
+  var savedRates = { date: "2026-12-27", yen100: 823.75, usd: 8.23747645 / 0.0061760155 };
+  function currentDate(date) {
+    return typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= savedRates.date;
+  }
+  function readRates(data) {
+    if (!data?.jpy || !currentDate(data.date)) return;
+    const { krw, usd: dollar } = data.jpy;
+    const usd = krw / dollar;
+    if (krw > 1 && krw < 50 && usd > 500 && usd < 5e3)
+      return { date: data.date, yen100: Number((krw * 100).toFixed(2)), usd };
+  }
+  function estimate(m, o) {
+    const allowRefund = m.group === "gpu" ? o.gpuRefund : o.refund;
+    const refund = allowRefund ? Math.floor(m.jp / 11) : 0;
+    const fee = Math.round(m.jp * o.card / 100);
+    const rate = { mini: 10, studio: 10, pods: 15, gpu: o.gpuTax }[m.group];
+    const yen2 = o.yen100 / 100;
+    const goods = (m.jp - refund + fee) * yen2;
+    const taxable = Math.max(0, m.jp * yen2 - 800 * o.usd);
+    const tax = Math.round(taxable * rate / 100);
+    const total = Math.round(goods + tax);
+    const save = m.kr - total;
+    return { m, refund, fee, goods: Math.round(goods), rate, taxable, tax, total, save, pct: save * 100 / m.kr };
+  }
+  function rank(rows2, sort) {
+    return [...rows2].sort((a, b) => sort === "total" ? a.total - b.total : b[sort] - a[sort]);
+  }
+
+  // src/history.ts
+  var dayMs = 864e5;
+  var epoch = (date) => Date.parse(date.replaceAll(".", "-") + "T00:00:00Z");
+  function series(history, sku, days, end) {
+    const records = history[sku] ?? {};
+    const last = epoch(end);
+    const start = days ? last - (days - 1) * dayMs : 0;
+    const first = Object.keys(records).sort().find((date) => epoch(date) >= start);
+    if (!first) return [];
+    const points = [];
+    for (let time = epoch(first); time <= last; time += dayMs) {
+      const date = new Date(time).toISOString().slice(0, 10).replaceAll("-", ".");
+      const row = records[date];
+      points.push({ date, jp: row?.jp ?? null, kr: row?.kr ?? null });
+    }
+    return points;
+  }
+  function delta(values) {
+    const samples = values.filter((v) => v !== null);
+    return samples.length < 2 ? null : samples[samples.length - 1] - samples[0];
+  }
+  function paths(values) {
+    return values.map((v, i) => {
+      if (v === null) return "";
+      return (values[i - 1] == null ? "M" : "L") + i + "," + v;
+    }).filter(Boolean).join(" ");
+  }
+
+  // src/trends.ts
+  var markets = { jp: "일본 · 엔", kr: "한국 · 원" };
+  function money(n, side) {
+    return (side === "jp" ? "¥" : "₩") + n.toLocaleString("ko-KR");
+  }
+  function movement(values, side) {
+    const diff = delta(values);
+    if (diff === null) return "비교 대기";
+    if (!diff) return "변동 없음";
+    return (diff > 0 ? "▲ " : "▼ ") + money(Math.abs(diff), side);
+  }
+  function plot(values, valid) {
+    const low = Math.min(...valid);
+    const high = Math.max(...valid);
+    const ys = values.map((v) => {
+      if (v === null) return null;
+      return high === low ? 40 : 70 - 60 * (v - low) / (high - low);
+    });
+    const scale = 400 / Math.max(1, ys.length - 1);
+    const left = ys.length === 1 ? 200 : 0;
+    const dots = ys.map((y, i) => {
+      if (y === null) return "";
+      if (ys.length > 35 && ys[i - 1] != null && ys[i + 1] != null) return "";
+      return `<circle cx="${left + scale * i}" cy="${y}" r="4.5"/>`;
+    });
+    return `<svg viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 10H400M0 40H400M0 70H400" stroke="#dae3e9" stroke-dasharray="4 4" />
+    <path transform="translate(${left} 0) scale(${scale} 1)" d="${paths(ys)}" vector-effect="non-scaling-stroke"
+      stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+    ${dots.join("")}
+  </svg>`;
+  }
+  function chart(rows2, side) {
+    const values = rows2.map((row) => row[side]);
+    const valid = values.filter((v) => v !== null);
+    const title = `<h3>${markets[side]}</h3>`;
+    if (!valid.length) return `<article>${title}<p>이 기간에 확인된 가격이 없습니다.</p></article>`;
+    const low = Math.min(...valid);
+    const high = Math.max(...valid);
+    const range = low === high ? valid.length + "일 확인" : "최저 " + money(low, side) + " · 최고 " + money(high, side);
+    return `<article class="market-${side}">
+    <div class="chart-head">${title}<span>${movement(values, side)}</span></div>
+    <div class="chart-head"><strong></strong><time></time></div>
+    <div class="plot">${plot(values, valid)}<i></i>
+      <input type="range" min="0" max="${rows2.length - 1}" aria-label="${markets[side]} 날짜별 가격">
+    </div>
+    <div class="chart-axis"><span>${rows2[0].date.slice(5)}</span><span>${range}</span>
+      <span>${rows2.length > 1 ? rows2.at(-1).date.slice(5) : ""}</span></div>
+  </article>`;
+  }
+  function inspect(panel, rows2, index) {
+    const row = rows2[index];
+    for (const side of ["jp", "kr"]) {
+      const box = panel.querySelector(".market-" + side);
+      if (!box) continue;
+      const value = row[side];
+      const text = value === null ? "미확인" : money(value, side);
+      box.querySelector("strong").textContent = text;
+      box.querySelector("time").textContent = row.date;
+      const field = box.querySelector("input");
+      field.value = String(index);
+      field.setAttribute("aria-valuetext", row.date + " " + text);
+      box.querySelector("i").style.left = (rows2.length === 1 ? 50 : index * 100 / (rows2.length - 1)) + "%";
+    }
+  }
+  function draw(rows2) {
+    const panel = document.querySelector(".chart-pair");
+    panel.innerHTML = chart(rows2, "jp") + chart(rows2, "kr");
+    const period = document.getElementById("period");
+    period.textContent = rows2.length ? rows2[0].date + " – " + rows2.at(-1).date : "기록 없음";
+    if (!rows2.length) return;
+    inspect(panel, rows2, rows2.length - 1);
+    for (const field of panel.querySelectorAll("input")) {
+      field.oninput = () => inspect(panel, rows2, field.valueAsNumber);
+      field.onpointermove = (e) => {
+        const fraction = e.offsetX / field.clientWidth;
+        inspect(panel, rows2, Math.round(Math.max(0, Math.min(1, fraction)) * (rows2.length - 1)));
+      };
+    }
+  }
+  function options(menu) {
+    for (const group2 of Object.keys(groups)) {
+      const section = document.createElement("optgroup");
+      section.label = groups[group2];
+      for (const model of models.filter((m) => m.group === group2)) {
+        section.append(new Option(model.name, model.sku));
+      }
+      menu.append(section);
+    }
+  }
+  function initTrends(history) {
+    const menu = document.querySelector("#trend-model");
+    options(menu);
+    const requested = new URL(location.href).searchParams.get("model");
+    if (requested && models.some((m) => m.sku === requested)) menu.value = requested;
+    const buttons = document.querySelectorAll("#ranges button");
+    let days = 30;
+    function refresh() {
+      draw(series(history, menu.value, days, dueDate()));
+    }
+    menu.onchange = refresh;
+    for (const button of buttons) {
+      button.onclick = () => {
+        for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+        days = Number(button.dataset.days);
+        refresh();
+      };
+    }
+    refresh();
+    return (sku) => {
+      menu.value = sku;
+      refresh();
+      document.getElementById("trends").scrollIntoView({ block: "start" });
+      menu.focus({ preventScroll: true });
+    };
+  }
+
+  // src/app.ts
+  var el = (id) => document.getElementById(id);
+  var input = (id) => el(id);
+  var dialog = document.querySelector("dialog");
+  var won = (value) => Math.round(value).toLocaleString("ko-KR") + "원";
+  var yen = (value) => "¥" + value.toLocaleString("ko-KR");
+  var rows = el("rows");
+  var prices = /* @__PURE__ */ new Map();
+  var book = mergeBook(seed(models), JSON.parse(el("daily-prices").textContent));
+  applyPrices(models, book);
+  var group = "all";
+  var rates = savedRates;
+  var custom;
+  var card2 = 0;
+  var gpuTax = 15;
+  function settings() {
+    return {
+      ...custom ?? rates,
+      card: card2,
+      gpuTax,
+      refund: input("refund").checked,
+      gpuRefund: input("gpuRefund").checked
+    };
+  }
+  function showSettings() {
+    const options2 = settings();
+    for (const key of ["yen100", "usd", "card", "gpuTax"]) {
+      input(key).value = String(Number(options2[key].toFixed(3)));
+    }
+    dialog.showModal();
+  }
+  function applySettings(event) {
+    event.preventDefault();
+    const manual = event.type === "submit";
+    custom = manual ? { date: "", yen100: input("yen100").valueAsNumber, usd: input("usd").valueAsNumber } : void 0;
+    card2 = manual ? input("card").valueAsNumber : 0;
+    gpuTax = manual ? input("gpuTax").valueAsNumber : 15;
+    dialog.close();
+    render();
+  }
+  function sourceLinks(m) {
+    const [jp, kr] = m.group === "gpu" ? ["価格.com", "다나와"] : ["Apple", "Apple"];
+    return `<div class="refs">
+    <a href="${m.jpLink}" target="_blank" rel="noreferrer">일본 ${jp} ↗</a>
+    <a href="${m.krLink}" target="_blank" rel="noreferrer">한국 ${kr} ↗</a></div>`;
+  }
+  function breakdown(q) {
+    const { m } = q;
+    const { jp, kr } = book[m.sku];
+    return `<div class="info">
+    <div><h3>예상 비용 내역 <button class="show-trend" type="button">가격 추이 보기 ↗</button></h3>
+    <dl>
+      <dt>일본 소비세 환급</dt><dd>${q.refund ? "−" + yen(q.refund) : "미적용"}</dd>
+      <dt>카드 수수료</dt><dd>${yen(q.fee)}</dd>
+      <dt>환산 금액</dt><dd>${won(q.goods)}</dd>
+      <dt>면세 한도 초과분</dt><dd>${won(q.taxable)}</dd>
+      <dt>입국 예상 세금 (${q.rate}%)</dt><dd>${won(q.tax)}</dd>
+      <dt>일본 구매 비용</dt><dd>${won(q.total)}</dd>
+    </dl></div>
+    <form><h3>판매 가격 수정</h3>
+      <label>일본 세금 포함가 (엔)<input name="jp" type="number" min="1" max="99999999" required value="${m.jp}"></label>
+      <label>한국 판매가 (원)<input name="kr" type="number" min="1" max="999999999" required value="${m.kr}"></label>
+      <div class="actions"><button type="reset">원래 가격</button><button type="submit">가격 적용</button></div>
+      ${sourceLinks(m)}
+      <p class="dates">가격 확인일 · 일본 ${jp.date} / 한국 ${kr.date}</p>
+    </form>
+  </div>`;
+  }
+  function product(q, index, open) {
+    const { m, save } = q;
+    const state = save === 0 ? "동일" : save > 0 ? "절약" : "더 비쌈";
+    const delta2 = Math.abs(q.pct).toLocaleString("ko-KR", { maximumFractionDigits: 1 });
+    const detail = document.createElement("details");
+    detail.dataset.id = m.sku;
+    detail.open = open;
+    detail.innerHTML = `<summary class="columns">
+    <span class="model"><i>${String(index + 1).padStart(2, "0")}</i><span><b>${m.name}</b>
+      <small>${m.spec} · ${m.sku}${prices.has(m.sku) ? " · 수정가" : ""}</small>
+      ${priceDate(book, m) < dueDate() ? '<small class="stale">이전 가격 포함 · 상세 날짜 확인</small>' : ""}</span></span>
+    <span class="jp"><span class="total">${won(q.total)}</span><small>${yen(m.jp)}</small></span>
+    <span class="kr">${won(m.kr)}</span>
+    <span class="delta ${save < 0 ? "loss" : ""}">${won(Math.abs(save))}<small>${delta2}% ${state}</small></span>
+    <span class="arrow" aria-hidden="true"></span>
+  </summary>${breakdown(q)}`;
+    const form = detail.querySelector("form");
+    detail.querySelector(".show-trend").onclick = () => showTrend(m.sku);
+    form.onsubmit = form.onreset = (event) => {
+      event.preventDefault();
+      const values = new FormData(form);
+      if (event.type === "reset") prices.delete(m.sku);
+      else prices.set(m.sku, { ...m, jp: Number(values.get("jp")), kr: Number(values.get("kr")) });
+      render();
+      const edited = rows.querySelector('details[data-id="' + m.sku + '"]');
+      edited.scrollIntoView({ block: "nearest" });
+      edited.querySelector("summary").focus({ preventScroll: true });
+    };
+    return detail;
+  }
+  function render() {
+    const options2 = settings();
+    el("fx").textContent = "100엔 = " + options2.yen100.toFixed(2) + "원";
+    el("cost").textContent = "수수료 " + card2 + "%";
+    el("stamp").textContent = custom ? "직접 입력한 환율" : (rates === savedRates ? "저장 환율 " : "조회 환율 ") + rates.date.replaceAll("-", ".");
+    const open = new Set(Array.from(rows.querySelectorAll("details[open]"), (el2) => el2.dataset.id));
+    const data = models.filter((m) => group === "all" || group === m.group).map((m) => estimate(prices.get(m.sku) ?? m, options2));
+    const sorted = rank(data, el("sort").value);
+    rows.replaceChildren(...sorted.map((q, index) => product(q, index, open.has(q.m.sku))));
+  }
+  function initFilters() {
+    const filter = el("filter");
+    for (const [id, title] of Object.entries({ all: "전체", ...groups })) {
+      const tag = document.createElement("button");
+      const count = id === "all" ? models.length : models.filter((m) => m.group === id).length;
+      tag.dataset.filter = id;
+      tag.innerHTML = `${title}<span>${count}</span>`;
+      tag.setAttribute("aria-pressed", String(group === id));
+      tag.onclick = () => {
+        group = id;
+        filter.querySelector("[aria-pressed=true]").setAttribute("aria-pressed", "false");
+        tag.setAttribute("aria-pressed", "true");
+        render();
+      };
+      filter.append(tag);
+    }
+  }
+  async function loadRates() {
+    const now = /* @__PURE__ */ new Date();
+    const version = [now.getUTCFullYear(), now.getUTCMonth() + 1, now.getUTCDate()].join(".");
+    const cdn = "cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@";
+    for (const host of [cdn + version, cdn + "latest", "latest.currency-api.pages.dev"]) {
+      try {
+        const response = await fetch("https://" + host + "/v1/currencies/jpy.min.json", {
+          signal: AbortSignal.timeout(5e3),
+          credentials: "omit"
+        });
+        const result = readRates(await response.json());
+        if (!result) continue;
+        rates = result;
+        if (!custom && !rows.querySelector("input:focus")) render();
+        return;
+      } catch {
+      }
+    }
+  }
+  var dates = models.map((model) => priceDate(book, model)).sort();
+  var stale = dates.filter((date) => date < dueDate()).length;
+  el("checked").textContent = stale ? `이전 가격 포함 ${stale}종 · 상세 날짜 확인` : dates[0];
+  el("settings").onclick = showSettings;
+  el("close").onclick = () => dialog.close();
+  el("options").onsubmit = el("options").onreset = applySettings;
+  for (const id of ["refund", "gpuRefund", "sort"]) el(id).onchange = render;
+  var showTrend = initTrends(JSON.parse(el("price-history").textContent));
+  initFilters();
+  render();
+  void loadRates();
+})();
+</script>
+</body>
+</html>
