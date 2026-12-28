@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>일본 전자제품 가격 비교 | 맥 미니 · 맥 스튜디오 · 에어팟 · RTX 5090</title>
+<title>한·일 가격 비교와 변동 추이 | 맥북 · 아이패드 · 아이폰 · 포터 · RTX 5090</title>
 <style>:root {
   font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color: #162b3c; --ink: #172d3d; --muted: #5d6a75; --line: #dfe5e9;
@@ -38,7 +38,7 @@ h1 span { color:var(--red); margin-left:3px }
 #settings { gap:12px; min-height:42px; letter-spacing:0; border-radius:5px }
 #fx { font-size:18px }
 #cost { font-size:14px; color:#d1dde6; padding-left:15px; border-left:1px solid #647480; font-weight:500 }
-.switches { gap:26px }
+.switches { gap:20px; flex-wrap:wrap }
 .switches label { display:flex; gap:9px; align-items:center; font-size:15px; font-weight:600 }
 input[type=checkbox] {
   appearance:none; position:relative; border-radius:16px; width:39px; height:23px; background:#71808b;
@@ -95,7 +95,7 @@ input[type=checkbox]:checked::before { left:19px }
 .dates { margin-top:10px; font-size:13px; color:var(--muted) }
 .stale { color:#a13f12 }
 .filters { gap:12px; margin-bottom:17px }
-nav { gap:6px; flex-wrap:wrap }
+nav { display:grid; grid-template-columns:repeat(6,auto); gap:6px }
 nav button { padding:10px 16px; font-size:15px; border-radius:24px; background:#f1f4f6; white-space:nowrap; color:#415261 }
 nav button:hover { background:#e2ebef; filter:none }
 nav button[aria-pressed=true] { background:var(--ink); color:white }
@@ -142,7 +142,7 @@ dialog::backdrop { background:rgb(10 28 45 / 52%) }
 .dialogHead h2 { font-size:22px }
 #close { font-size:28px; width:36px }
 @media(max-width:900px) {
-  nav button { padding:9px 11px; font-size:14px }
+  nav button { padding:9px 7px; font-size:14px }
   .toolbar { padding:10px 18px }
   .switches { gap:15px }
   .columns { padding:0 10px; grid-template-columns:minmax(0,1fr) 19% 18% 19% 28px }
@@ -164,14 +164,14 @@ dialog::backdrop { background:rgb(10 28 45 / 52%) }
   #settings { border-bottom:1px solid #466072; padding:9px 0 12px; border-radius:0; gap:8px }
   #fx { font-size:16px }
   #cost { margin-left:auto; padding-left:0; border:0; font-size:13px }
-  .switches { justify-content:space-between }
+  .switches { justify-content:space-between; gap:8px }
   .switches label { font-size:13px; gap:6px }
   input[type=checkbox] { width:34px; height:20px }
   input[type=checkbox]::before { width:14px; height:14px }
   input[type=checkbox]:checked::before { left:17px }
   .meta { align-items:start; flex-direction:column; font-size:12px; margin:9px 0 19px }
   .filters { flex-direction:column; align-items:stretch; gap:2px; margin-bottom:2px }
-  nav { display:grid; grid-template-columns:auto auto auto auto auto; gap:3px }
+  nav { display:grid; grid-template-columns:repeat(4,auto); gap:3px }
   nav button { font-size:clamp(11px,3.4vw,14px); padding:10px 2px }
   nav span { display:none }
   select { margin-left:auto; font-size:13px }
@@ -195,7 +195,7 @@ dialog::backdrop { background:rgb(10 28 45 / 52%) }
   .refs { gap:13px }
   dialog { padding:18px }
 }
-@media(max-width:365px) { h1 { font-size:24px } .switches { gap:4px } .toolbar { padding-inline:10px } }
+@media(max-width:365px) { h1 { font-size:24px } .switches { gap:4px } .switches label { font-size:11px; gap:3px } .toolbar { padding-inline:10px } }
 </style>
 </head>
 <body>
@@ -234,10 +234,11 @@ dialog::backdrop { background:rgb(10 28 45 / 52%) }
     </button>
     <div class="switches">
       <label><input type="checkbox" id="refund" checked>애플 면세</label>
+      <label><input type="checkbox" id="porterRefund" checked>포터 면세</label>
       <label><input type="checkbox" id="gpuRefund">그래픽카드 면세</label>
     </div>
   </section>
-  <div class="meta"><span id="stamp"></span><span>가격 확인 <b id="checked"></b> · 애플 공식가 / 그래픽카드 온라인 최저가</span></div>
+  <div class="meta"><span id="stamp"></span><span>가격 확인 <b id="checked"></b> · 애플 공식가 · 포터 판매가 · 그래픽카드 온라인 최저가</span></div>
   <section id="trends" aria-labelledby="trend-title">
     <div class="trend-top">
       <h2 id="trend-title">모델별 가격 추이</h2>
@@ -264,7 +265,7 @@ dialog::backdrop { background:rgb(10 28 45 / 52%) }
     <h2>계산 기준</h2>
     <p>제품 한 개를 휴대 반입하는 경우의 추정치입니다. 각 행을 열면 계산 내역과 가격 출처를 보고, 직접 확인한 가격을 적용할 수 있습니다. 수정한 가격은 이 창에서만 유지됩니다.</p>
     <p>면세 선택 시 일본 세금 포함가의 10/110을 빼고, 카드 수수료는 환급 전 가격에 적용합니다. 일본 애플스토어 또는 면세 불가 매장이라면 면세를 끄세요. 온라인 최저가는 매장 가격·재고·환급을 보장하지 않습니다.</p>
-    <p>재팬템 방식에 따라 환급 전 금액의 미화 800달러 초과분에 맥 10%, 에어팟 15%를 가정합니다. 그래픽카드는 기타 품목으로 15%를 가정하며 설정에서 변경할 수 있습니다. 여러 물품을 합산하거나 통관 환율이 다르면 실제 세액이 달라집니다.</p>
+    <p>재팬템 방식에 따라 환급 전 금액의 미화 800달러 초과분에 맥·아이패드·아이폰 10%, 에어팟·애플워치·포터 15%를 가정합니다. 그래픽카드는 기타 품목으로 15%를 가정하며 설정에서 변경할 수 있습니다. 여러 물품을 합산하거나 통관 환율이 다르면 실제 세액이 달라집니다.</p>
     <div class="refs">
       <a href="https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=829&amp;mi=2837" target="_blank" rel="noreferrer">관세청 안내 ↗</a>
       <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6559.htm" target="_blank" rel="noreferrer">일본 국세청 안내 ↗</a>
@@ -282,13 +283,261 @@ dialog::backdrop { background:rgb(10 28 45 / 52%) }
     <div class="actions"><button type="reset">기본값 복원</button><button type="submit">적용하기</button></div>
   </form>
 </dialog>
-<script type="application/json" id="daily-prices">{"MHQK4":{"jp":{"value":149800,"date":"2026.12.28"},"kr":{"value":1499000,"date":"2026.12.28"}},"MHQL4":{"jp":{"value":185800,"date":"2026.12.28"},"kr":{"value":1839000,"date":"2026.12.28"}},"MHQM4":{"jp":{"value":221800,"date":"2026.12.28"},"kr":{"value":2179000,"date":"2026.12.28"}},"MHQV4":{"jp":{"value":311800,"date":"2026.12.28"},"kr":{"value":3029000,"date":"2026.12.28"}},"MHQN4":{"jp":{"value":299800,"date":"2026.12.28"},"kr":{"value":2990000,"date":"2026.12.28"}},"MHQU4":{"jp":{"value":569800,"date":"2026.12.28"},"kr":{"value":5540000,"date":"2026.12.28"}},"MHL64":{"jp":{"value":419800,"date":"2026.12.28"},"kr":{"value":4290000,"date":"2026.12.28"}},"MHQJ4":{"jp":{"value":653800,"date":"2026.12.28"},"kr":{"value":6500000,"date":"2026.12.28"}},"MHL74":{"jp":{"value":949800,"date":"2026.12.28"},"kr":{"value":9490000,"date":"2026.12.28"}},"MKFW4":{"jp":{"value":23800,"date":"2026.12.28"},"kr":{"value":199000,"date":"2026.12.28"}},"MKFT4":{"jp":{"value":27800,"date":"2026.12.28"},"kr":{"value":229000,"date":"2026.12.28"}},"MFHP4":{"jp":{"value":42800,"date":"2026.12.28"},"kr":{"value":369000,"date":"2026.12.28"}},"MHWK4":{"jp":{"value":89800,"date":"2026.12.28"},"kr":{"value":849000,"date":"2026.12.28"}},"GV-N5090AORUS M-32GD":{"jp":{"value":1347999,"date":"2026.12.28"},"kr":{"value":11650000,"date":"2026.12.28"}},"GV-N5090GAMING OC-32GD":{"jp":{"value":1368000,"date":"2026.12.28"},"kr":{"value":11490000,"date":"2026.12.28"}},"TUF-RTX5090-O32G-GAMING":{"jp":{"value":1400000,"date":"2026.12.28"},"kr":{"value":12189990,"date":"2026.12.28"}},"ROG-ASTRAL-RTX5090-O32G-GAMING":{"jp":{"value":1506800,"date":"2026.12.28"},"kr":{"value":12741000,"date":"2026.12.28"}}}</script>
-<script type="application/json" id="price-history">{"MHQK4":{"2026.12.27":{"jp":149800,"kr":1499000},"2026.12.28":{"jp":149800,"kr":1499000}},"MHQL4":{"2026.12.27":{"jp":185800,"kr":1839000},"2026.12.28":{"jp":185800,"kr":1839000}},"MHQM4":{"2026.12.27":{"jp":221800,"kr":2179000},"2026.12.28":{"jp":221800,"kr":2179000}},"MHQV4":{"2026.12.27":{"jp":311800,"kr":3029000},"2026.12.28":{"jp":311800,"kr":3029000}},"MHQN4":{"2026.12.27":{"jp":299800,"kr":2990000},"2026.12.28":{"jp":299800,"kr":2990000}},"MHQU4":{"2026.12.27":{"jp":569800,"kr":5540000},"2026.12.28":{"jp":569800,"kr":5540000}},"MHL64":{"2026.12.27":{"jp":419800,"kr":4290000},"2026.12.28":{"jp":419800,"kr":4290000}},"MHQJ4":{"2026.12.27":{"jp":653800,"kr":6500000},"2026.12.28":{"jp":653800,"kr":6500000}},"MHL74":{"2026.12.27":{"jp":949800,"kr":9490000},"2026.12.28":{"jp":949800,"kr":9490000}},"MKFW4":{"2026.12.27":{"jp":23800,"kr":199000},"2026.12.28":{"jp":23800,"kr":199000}},"MKFT4":{"2026.12.27":{"jp":27800,"kr":229000},"2026.12.28":{"jp":27800,"kr":229000}},"MFHP4":{"2026.12.27":{"jp":42800,"kr":369000},"2026.12.28":{"jp":42800,"kr":369000}},"MHWK4":{"2026.12.27":{"jp":89800,"kr":849000},"2026.12.28":{"jp":89800,"kr":849000}},"GV-N5090AORUS M-32GD":{"2026.12.27":{"jp":1347999,"kr":11650000},"2026.12.28":{"jp":1347999,"kr":11650000}},"GV-N5090GAMING OC-32GD":{"2026.12.27":{"jp":1368000,"kr":11490000},"2026.12.28":{"jp":1368000,"kr":11490000}},"TUF-RTX5090-O32G-GAMING":{"2026.12.27":{"jp":1400000,"kr":12189990},"2026.12.28":{"jp":1400000,"kr":12189990}},"ROG-ASTRAL-RTX5090-O32G-GAMING":{"2026.12.27":{"jp":1506800,"kr":12741000},"2026.12.28":{"jp":1506800,"kr":12741000}}}</script>
+<script type="application/json" id="daily-prices">{"MHQK4":{"jp":{"value":149800,"date":"2026.12.28"},"kr":{"value":1499000,"date":"2026.12.28"}},"MHQL4":{"jp":{"value":185800,"date":"2026.12.28"},"kr":{"value":1839000,"date":"2026.12.28"}},"MHQM4":{"jp":{"value":221800,"date":"2026.12.28"},"kr":{"value":2179000,"date":"2026.12.28"}},"MHQV4":{"jp":{"value":311800,"date":"2026.12.28"},"kr":{"value":3029000,"date":"2026.12.28"}},"MHQN4":{"jp":{"value":299800,"date":"2026.12.28"},"kr":{"value":2990000,"date":"2026.12.28"}},"MHQU4":{"jp":{"value":569800,"date":"2026.12.28"},"kr":{"value":5540000,"date":"2026.12.28"}},"MHL64":{"jp":{"value":419800,"date":"2026.12.28"},"kr":{"value":4290000,"date":"2026.12.28"}},"MHQJ4":{"jp":{"value":653800,"date":"2026.12.28"},"kr":{"value":6500000,"date":"2026.12.28"}},"MHL74":{"jp":{"value":949800,"date":"2026.12.28"},"kr":{"value":9490000,"date":"2026.12.28"}},"MKFW4":{"jp":{"value":23800,"date":"2026.12.28"},"kr":{"value":199000,"date":"2026.12.28"}},"MKFT4":{"jp":{"value":27800,"date":"2026.12.28"},"kr":{"value":229000,"date":"2026.12.28"}},"MFHP4":{"jp":{"value":42800,"date":"2026.12.28"},"kr":{"value":369000,"date":"2026.12.28"}},"MHWK4":{"jp":{"value":89800,"date":"2026.12.28"},"kr":{"value":849000,"date":"2026.12.28"}},"MHFA4":{"jp":{"value":119800,"date":"2026.12.28"},"kr":{"value":1190000,"date":"2026.12.28"}},"MDH74":{"jp":{"value":224800,"date":"2026.12.28"},"kr":{"value":2190000,"date":"2026.12.28"}},"MDV94":{"jp":{"value":264800,"date":"2026.12.28"},"kr":{"value":2490000,"date":"2026.12.28"}},"MHWW4":{"jp":{"value":339800,"date":"2026.12.28"},"kr":{"value":3290000,"date":"2026.12.28"}},"MGE44":{"jp":{"value":519800,"date":"2026.12.28"},"kr":{"value":4990000,"date":"2026.12.28"}},"MH064":{"jp":{"value":249800,"date":"2026.12.28"},"kr":{"value":2490000,"date":"2026.12.28"}},"MD4A4":{"jp":{"value":74800,"date":"2026.12.28"},"kr":{"value":749000,"date":"2026.12.28"}},"MJ6F4":{"jp":{"value":119800,"date":"2026.12.28"},"kr":{"value":1149000,"date":"2026.12.28"}},"MH304":{"jp":{"value":129800,"date":"2026.12.28"},"kr":{"value":1249000,"date":"2026.12.28"}},"MH5Q4":{"jp":{"value":169800,"date":"2026.12.28"},"kr":{"value":1549000,"date":"2026.12.28"}},"MDWK4":{"jp":{"value":209800,"date":"2026.12.28"},"kr":{"value":1999000,"date":"2026.12.28"}},"MDYK4":{"jp":{"value":269800,"date":"2026.12.28"},"kr":{"value":2499000,"date":"2026.12.28"}},"MG674":{"jp":{"value":159800,"date":"2026.12.28"},"kr":{"value":1450000,"date":"2026.12.28"}},"MJR54":{"jp":{"value":219800,"date":"2026.12.28"},"kr":{"value":1990000,"date":"2026.12.28"}},"MJX54":{"jp":{"value":239800,"date":"2026.12.28"},"kr":{"value":2190000,"date":"2026.12.28"}},"MJFP4":{"jp":{"value":71800,"date":"2026.12.28"},"kr":{"value":599000,"date":"2026.12.28"}},"622-01630":{"jp":{"value":88000,"date":"2026.12.28"},"kr":{"value":958000,"date":"2026.12.28"}},"622-19554":{"jp":{"value":80300,"date":"2026.12.28"},"kr":{"value":878000,"date":"2026.12.28"}},"622-01629":{"jp":{"value":80300,"date":"2026.12.28"},"kr":{"value":878000,"date":"2026.12.28"}},"622-19555":{"jp":{"value":73700,"date":"2026.12.28"},"kr":{"value":808000,"date":"2026.12.28"}},"622-05487":{"jp":{"value":68200,"date":"2026.12.28"},"kr":{"value":758000,"date":"2026.12.28"}},"622-08635":{"jp":{"value":57200,"date":"2026.12.28"},"kr":{"value":628000,"date":"2026.12.28"}},"622-08634":{"jp":{"value":49500,"date":"2026.12.28"},"kr":{"value":538000,"date":"2026.12.28"}},"622-15155":{"jp":{"value":27500,"date":"2026.12.28"},"kr":{"value":298000,"date":"2026.12.28"}},"GV-N5090AORUS M-32GD":{"jp":{"value":1347999,"date":"2026.12.28"},"kr":{"value":11650000,"date":"2026.12.28"}},"GV-N5090GAMING OC-32GD":{"jp":{"value":1368000,"date":"2026.12.28"},"kr":{"value":11490000,"date":"2026.12.28"}},"TUF-RTX5090-O32G-GAMING":{"jp":{"value":1400000,"date":"2026.12.28"},"kr":{"value":12189990,"date":"2026.12.28"}},"ROG-ASTRAL-RTX5090-O32G-GAMING":{"jp":{"value":1506800,"date":"2026.12.28"},"kr":{"value":12741000,"date":"2026.12.28"}}}</script>
+<script type="application/json" id="price-history">{"MHQK4":{"2026.12.27":{"jp":149800,"kr":1499000},"2026.12.28":{"jp":149800,"kr":1499000}},"MHQL4":{"2026.12.27":{"jp":185800,"kr":1839000},"2026.12.28":{"jp":185800,"kr":1839000}},"MHQM4":{"2026.12.27":{"jp":221800,"kr":2179000},"2026.12.28":{"jp":221800,"kr":2179000}},"MHQV4":{"2026.12.27":{"jp":311800,"kr":3029000},"2026.12.28":{"jp":311800,"kr":3029000}},"MHQN4":{"2026.12.27":{"jp":299800,"kr":2990000},"2026.12.28":{"jp":299800,"kr":2990000}},"MHQU4":{"2026.12.27":{"jp":569800,"kr":5540000},"2026.12.28":{"jp":569800,"kr":5540000}},"MHL64":{"2026.12.27":{"jp":419800,"kr":4290000},"2026.12.28":{"jp":419800,"kr":4290000}},"MHQJ4":{"2026.12.27":{"jp":653800,"kr":6500000},"2026.12.28":{"jp":653800,"kr":6500000}},"MHL74":{"2026.12.27":{"jp":949800,"kr":9490000},"2026.12.28":{"jp":949800,"kr":9490000}},"MKFW4":{"2026.12.27":{"jp":23800,"kr":199000},"2026.12.28":{"jp":23800,"kr":199000}},"MKFT4":{"2026.12.27":{"jp":27800,"kr":229000},"2026.12.28":{"jp":27800,"kr":229000}},"MFHP4":{"2026.12.27":{"jp":42800,"kr":369000},"2026.12.28":{"jp":42800,"kr":369000}},"MHWK4":{"2026.12.27":{"jp":89800,"kr":849000},"2026.12.28":{"jp":89800,"kr":849000}},"GV-N5090AORUS M-32GD":{"2026.12.27":{"jp":1347999,"kr":11650000},"2026.12.28":{"jp":1347999,"kr":11650000}},"GV-N5090GAMING OC-32GD":{"2026.12.27":{"jp":1368000,"kr":11490000},"2026.12.28":{"jp":1368000,"kr":11490000}},"TUF-RTX5090-O32G-GAMING":{"2026.12.27":{"jp":1400000,"kr":12189990},"2026.12.28":{"jp":1400000,"kr":12189990}},"ROG-ASTRAL-RTX5090-O32G-GAMING":{"2026.12.27":{"jp":1506800,"kr":12741000},"2026.12.28":{"jp":1506800,"kr":12741000}},"MHFA4":{"2026.12.27":{"jp":119800,"kr":1190000},"2026.12.28":{"jp":119800,"kr":1190000}},"MDH74":{"2026.12.27":{"jp":224800,"kr":2190000},"2026.12.28":{"jp":224800,"kr":2190000}},"MDV94":{"2026.12.27":{"jp":264800,"kr":2490000},"2026.12.28":{"jp":264800,"kr":2490000}},"MHWW4":{"2026.12.27":{"jp":339800,"kr":3290000},"2026.12.28":{"jp":339800,"kr":3290000}},"MGE44":{"2026.12.27":{"jp":519800,"kr":4990000},"2026.12.28":{"jp":519800,"kr":4990000}},"MH064":{"2026.12.27":{"jp":249800,"kr":2490000},"2026.12.28":{"jp":249800,"kr":2490000}},"MD4A4":{"2026.12.27":{"jp":74800,"kr":749000},"2026.12.28":{"jp":74800,"kr":749000}},"MJ6F4":{"2026.12.27":{"jp":119800,"kr":1149000},"2026.12.28":{"jp":119800,"kr":1149000}},"MH304":{"2026.12.27":{"jp":129800,"kr":1249000},"2026.12.28":{"jp":129800,"kr":1249000}},"MH5Q4":{"2026.12.27":{"jp":169800,"kr":1549000},"2026.12.28":{"jp":169800,"kr":1549000}},"MDWK4":{"2026.12.27":{"jp":209800,"kr":1999000},"2026.12.28":{"jp":209800,"kr":1999000}},"MDYK4":{"2026.12.27":{"jp":269800,"kr":2499000},"2026.12.28":{"jp":269800,"kr":2499000}},"MG674":{"2026.12.27":{"jp":159800,"kr":1450000},"2026.12.28":{"jp":159800,"kr":1450000}},"MJR54":{"2026.12.27":{"jp":219800,"kr":1990000},"2026.12.28":{"jp":219800,"kr":1990000}},"MJX54":{"2026.12.27":{"jp":239800,"kr":2190000},"2026.12.28":{"jp":239800,"kr":2190000}},"MJFP4":{"2026.12.27":{"jp":71800,"kr":599000},"2026.12.28":{"jp":71800,"kr":599000}},"622-01630":{"2026.12.27":{"jp":88000,"kr":958000},"2026.12.28":{"jp":88000,"kr":958000}},"622-19554":{"2026.12.27":{"jp":80300,"kr":878000},"2026.12.28":{"jp":80300,"kr":878000}},"622-01629":{"2026.12.27":{"jp":80300,"kr":878000},"2026.12.28":{"jp":80300,"kr":878000}},"622-19555":{"2026.12.27":{"jp":73700,"kr":808000},"2026.12.28":{"jp":73700,"kr":808000}},"622-05487":{"2026.12.27":{"jp":68200,"kr":758000},"2026.12.28":{"jp":68200,"kr":758000}},"622-08635":{"2026.12.27":{"jp":57200,"kr":628000},"2026.12.28":{"jp":57200,"kr":628000}},"622-08634":{"2026.12.27":{"jp":49500,"kr":538000},"2026.12.28":{"jp":49500,"kr":538000}},"622-15155":{"2026.12.27":{"jp":27500,"kr":298000},"2026.12.28":{"jp":27500,"kr":298000}}}</script>
 <script>"use strict";
 (() => {
+  // src/collection.ts
+  function apple(group2, sku, name, spec, search, jp, kr, japan, korea, offerSku) {
+    return {
+      group: group2,
+      sku,
+      name,
+      spec,
+      search,
+      jp,
+      kr,
+      offerSku,
+      jpLink: "https://www.apple.com/jp/shop/" + japan,
+      krLink: "https://www.apple.com/kr/shop/" + korea
+    };
+  }
+  function porter(sku, pt, name, spec, jp, kr) {
+    return {
+      group: "porter",
+      sku,
+      pt,
+      name,
+      spec,
+      jp,
+      kr,
+      search: "PORTER " + sku,
+      jpLink: "https://www.makes.jp/c/mens/" + sku,
+      krLink: "https://korea.shop-porter.com/product/view.asp?ProductNo=" + pt
+    };
+  }
+  var collection = [
+    apple(
+      "macbook",
+      "MHFA4",
+      "맥북 네오",
+      "A18 Pro · 8GB · 256GB",
+      "MacBook Neo 256GB",
+      119800,
+      119e4,
+      "buy-mac/macbook-neo/silver-256gb",
+      "buy-mac/macbook-neo/silver-256gb"
+    ),
+    apple(
+      "macbook",
+      "MDH74",
+      "맥북 에어 13",
+      "M5 · 16GB · 512GB",
+      "MacBook Air 13 M5 512GB",
+      224800,
+      219e4,
+      "buy-mac/macbook-air/13インチ-silver-m5-チップ-10コアcpu-8コアgpu-16gb-のメモリ-512gb-のストレージ",
+      "buy-mac/macbook-air/13-모델-silver-m5-칩-10코어-cpu-8코어-gpu-16gb-메모리-512gb-저장-장치"
+    ),
+    apple(
+      "macbook",
+      "MDV94",
+      "맥북 에어 15",
+      "M5 · 16GB · 512GB",
+      "MacBook Air 15 M5 512GB",
+      264800,
+      249e4,
+      "buy-mac/macbook-air/15インチ-silver-m5-チップ-10コアcpu-10コアgpu-16gb-のメモリ-512gb-のストレージ",
+      "buy-mac/macbook-air/15-모델-silver-m5-칩-10코어-cpu-10코어-gpu-16gb-메모리-512gb-저장-장치"
+    ),
+    apple(
+      "macbook",
+      "MHWW4",
+      "맥북 프로 14",
+      "M6 · 16GB · 1TB",
+      "MacBook Pro 14 M6",
+      339800,
+      329e4,
+      "buy-mac/macbook-pro/14インチ-silver-標準ディスプレイ-apple-m6-チップ-12コアcpu-12コアgpu-16gb-のメモリ-1tb-のストレージ",
+      "buy-mac/macbook-pro/14-모델-silver-스탠다드-디스플레이-apple-m6-칩-12코어-cpu-12코어-gpu-16gb-메모리-1tb-저장-장치"
+    ),
+    apple(
+      "macbook",
+      "MGE44",
+      "맥북 프로 16",
+      "M5 Pro · 24GB · 1TB",
+      "MacBook Pro 16 M5 Pro",
+      519800,
+      499e4,
+      "buy-mac/macbook-pro/16インチ-silver-標準ディスプレイ-apple-m5-pro-チップ-18コアcpu-20コアgpu-24gb-のメモリ-1tb-のストレージ",
+      "buy-mac/macbook-pro/16-모델-silver-스탠다드-디스플레이-apple-m5-pro-칩-18코어-cpu-20코어-gpu-24gb-메모리-1tb-저장-장치"
+    ),
+    apple(
+      "imac",
+      "MH064",
+      "아이맥 24",
+      "M6 10코어 · 16GB · 256GB",
+      "iMac 24 M6",
+      249800,
+      249e4,
+      "buy-mac/imac/24インチ-silver-m6-チップ-10コアcpu-10コアgpu-16gb-のメモリ-256gb-のストレージ-スタンド",
+      "buy-mac/imac/24-모델-silver-m6-칩-10코어-cpu-10코어-gpu-16gb-메모리-256gb-저장-장치-스탠드"
+    ),
+    apple(
+      "ipad",
+      "MD4A4",
+      "아이패드",
+      "A16 · 128GB · Wi-Fi",
+      "iPad A16 128GB",
+      74800,
+      749e3,
+      "buy-ipad/ipad/128gb-ブルー-wifi",
+      "buy-ipad/ipad/128gb-블루-wifi"
+    ),
+    apple(
+      "ipad",
+      "MJ6F4",
+      "아이패드 미니",
+      "A20 Pro · 128GB · Wi-Fi",
+      "iPad mini A20 Pro 128GB",
+      119800,
+      1149e3,
+      "buy-ipad/ipad-mini/128gb-ミッドナイト-wifi-標準ガラス",
+      "buy-ipad/ipad-mini/128gb-미드나이트-wifi-스탠다드-글래스"
+    ),
+    apple(
+      "ipad",
+      "MH304",
+      "아이패드 에어 11",
+      "M4 · 128GB · Wi-Fi",
+      "iPad Air 11 M4 128GB",
+      129800,
+      1249e3,
+      "buy-ipad/ipad-air/11インチ-ディスプレイ-128gb-スペースグレイ-wifi",
+      "buy-ipad/ipad-air/11-디스플레이-128gb-스페이스-그레이-wifi"
+    ),
+    apple(
+      "ipad",
+      "MH5Q4",
+      "아이패드 에어 13",
+      "M4 · 128GB · Wi-Fi",
+      "iPad Air 13 M4 128GB",
+      169800,
+      1549e3,
+      "buy-ipad/ipad-air/13インチ-ディスプレイ-128gb-スターライト-wifi",
+      "buy-ipad/ipad-air/13-디스플레이-128gb-스타라이트-wifi"
+    ),
+    apple(
+      "ipad",
+      "MDWK4",
+      "아이패드 프로 11",
+      "M5 · 256GB · Wi-Fi",
+      "iPad Pro 11 M5 256GB",
+      209800,
+      1999e3,
+      "buy-ipad/ipad-pro/11インチ-ディスプレイ-256gb-スペースブラック-wifi-標準ガラス",
+      "buy-ipad/ipad-pro/11-디스플레이-256gb-스페이스-블랙-wifi-스탠다드-글래스"
+    ),
+    apple(
+      "ipad",
+      "MDYK4",
+      "아이패드 프로 13",
+      "M5 · 256GB · Wi-Fi",
+      "iPad Pro 13 M5 256GB",
+      269800,
+      2499e3,
+      "buy-ipad/ipad-pro/13インチ-ディスプレイ-256gb-シルバー-wifi-標準ガラス",
+      "buy-ipad/ipad-pro/13-디스플레이-256gb-실버-wifi-스탠다드-글래스"
+    ),
+    apple(
+      "iphone",
+      "MG674",
+      "아이폰 17",
+      "256GB",
+      "iPhone 17 256GB SIMフリー",
+      159800,
+      145e4,
+      "buy-iphone/iphone-17/6.3インチディスプレイ-256gb-ブラック-simフリー",
+      "buy-iphone/iphone-17/15.9cm-디스플레이-256gb-블랙",
+      { jp: "MG674J/A+unlocked", kr: "MG6J4KH/A" }
+    ),
+    apple(
+      "iphone",
+      "MJR54",
+      "아이폰 18 프로",
+      "256GB",
+      "iPhone 18 Pro 256GB SIMフリー",
+      219800,
+      199e4,
+      "buy-iphone/iphone-18-pro/6.3インチディスプレイ-256gb-ブラック-simフリー",
+      "buy-iphone/iphone-18-pro/15.9cm-디스플레이-256gb-블랙",
+      { jp: "MJR54J/A+unlocked", kr: "MJRP4KH/A" }
+    ),
+    apple(
+      "iphone",
+      "MJX54",
+      "아이폰 18 프로 맥스",
+      "256GB",
+      "iPhone 18 Pro Max 256GB SIMフリー",
+      239800,
+      219e4,
+      "buy-iphone/iphone-18-pro/6.9インチディスプレイ-256gb-ブラック-simフリー",
+      "buy-iphone/iphone-18-pro/17.4cm-디스플레이-256gb-블랙",
+      { jp: "MJX54J/A+unlocked", kr: "MJXN4KH/A" }
+    ),
+    apple(
+      "watch",
+      "MJFP4",
+      "애플워치 시리즈 12",
+      "알루미늄 42mm · GPS",
+      "Apple Watch Series 12 42mm GPS",
+      71800,
+      599e3,
+      "buy-watch/apple-watch/42mm-gpsモデル-black-アルミニウム-ワイルドフラワーブルー-スポーツバンド",
+      "buy-watch/apple-watch/42mm-gps-black-알루미늄-와일드플라워-블루-스포츠-밴드",
+      { jp: "Z0YQ+MJFP4X/A+MJVF4FE/A", kr: "Z0YQ+MJFP4KH/A+MJVF4FE/A" }
+    ),
+    porter("622-01630", 3857, "포터 백팩 (럭색)", "탱커 · 14리터", 88e3, 958e3),
+    porter("622-19554", 3872, "포터 헬멧백 L", "탱커 · 가로 47cm", 80300, 878e3),
+    porter("622-01629", 3856, "포터 데이팩", "탱커 · 데일리 백팩", 80300, 878e3),
+    porter("622-19555", 3873, "포터 헬멧백", "탱커 · 가로 40cm", 73700, 808e3),
+    porter("622-05487", 3694, "포터 토트백", "탱커 · 기본 크기", 68200, 758e3),
+    porter("622-08635", 3863, "포터 힙백", "탱커 · 허리·어깨 겸용", 57200, 628e3),
+    porter("622-08634", 3862, "포터 슬링백", "탱커 · 한쪽 어깨 가방", 49500, 538e3),
+    porter("622-15155", 3869, "포터 키팩", "탱커 · 열쇠·소품 케이스", 27500, 298e3)
+  ];
+
   // src/catalog.ts
   var checked = "2026.12.27";
-  var groups = { mini: "맥 미니", studio: "맥 스튜디오", pods: "에어팟", gpu: "RTX 5090" };
+  var groups = {
+    macbook: "맥북",
+    mini: "맥 미니",
+    studio: "맥 스튜디오",
+    imac: "아이맥",
+    ipad: "아이패드",
+    iphone: "아이폰",
+    watch: "애플워치",
+    pods: "에어팟",
+    porter: "포터",
+    gpu: "RTX 5090"
+  };
+  var categories = {
+    macbook: "mac",
+    mini: "mac",
+    studio: "mac",
+    imac: "mac",
+    ipad: "ipad",
+    iphone: "iphone",
+    watch: "etc",
+    pods: "etc",
+    porter: "bag",
+    gpu: "gpu"
+  };
+  function sources(group2) {
+    if (group2 === "gpu") return ["価格.com", "다나와"];
+    if (group2 === "porter") return ["MAKES", "PORTER"];
+    return ["Apple", "Apple"];
+  }
   function mac(group2, sku, chip, cpu, gpu, ram, disk, jp, kr) {
     const key = chip.toLowerCase().replace(" ", "-");
     const path = "/shop/buy-mac/mac-" + group2 + "/" + key;
@@ -348,6 +597,7 @@ dialog::backdrop { background:rgb(10 28 45 / 52%) }
     pods("MKFT4", "에어팟 5 · 무선 충전", "무선 충전 케이스", "AirPods 5 MKFT4", "5", 27800, 229e3),
     pods("MFHP4", "에어팟 프로 3", "기본 모델", "AirPods Pro 3", "pro-3", 42800, 369e3),
     pods("MHWK4", "에어팟 맥스 2", "미드나이트 · 전 색상 동일가", "AirPods Max 2", "max-2", 89800, 849e3),
+    ...collection,
     card("GV-N5090AORUS M-32GD", "GIGABYTE AORUS MASTER", "K0001693612", 75184274, 1347999, 1165e4),
     card("GV-N5090GAMING OC-32GD", "GIGABYTE GAMING OC", "K0001673954", 75184280, 1368e3, 1149e4),
     card("TUF-RTX5090-O32G-GAMING", "ASUS TUF Gaming OC", "K0001693053", 75374006, 14e5, 12189990),
@@ -405,10 +655,11 @@ dialog::backdrop { background:rgb(10 28 45 / 52%) }
       return { date: data.date, yen100: Number((krw * 100).toFixed(2)), usd };
   }
   function estimate(m, o) {
-    const allowRefund = m.group === "gpu" ? o.gpuRefund : o.refund;
+    const category = categories[m.group];
+    const allowRefund = category === "gpu" ? o.gpuRefund : category === "bag" ? o.porterRefund : o.refund;
     const refund = allowRefund ? Math.floor(m.jp / 11) : 0;
     const fee = Math.round(m.jp * o.card / 100);
-    const rate = { mini: 10, studio: 10, pods: 15, gpu: o.gpuTax }[m.group];
+    const rate = category === "gpu" ? o.gpuTax : ["mac", "ipad", "iphone"].includes(category) ? 10 : 15;
     const yen2 = o.yen100 / 100;
     const goods = (m.jp - refund + fee) * yen2;
     const taxable = Math.max(0, m.jp * yen2 - 800 * o.usd);
@@ -534,7 +785,8 @@ dialog::backdrop { background:rgb(10 28 45 / 52%) }
       const section = document.createElement("optgroup");
       section.label = groups[group2];
       for (const model of models.filter((m) => m.group === group2)) {
-        section.append(new Option(model.name, model.sku));
+        const label = ["macbook", "imac", "ipad", "iphone", "watch"].includes(group2) ? model.name + " · " + model.spec : model.name;
+        section.append(new Option(label, model.sku));
       }
       menu.append(section);
     }
@@ -543,7 +795,7 @@ dialog::backdrop { background:rgb(10 28 45 / 52%) }
     const menu = document.querySelector("#trend-model");
     options(menu);
     const requested = new URL(location.href).searchParams.get("model");
-    if (requested && models.some((m) => m.sku === requested)) menu.value = requested;
+    menu.value = models.find((m) => m.sku === requested)?.sku ?? models[0].sku;
     const buttons = document.querySelectorAll("#ranges button");
     let days = 30;
     function refresh() {
@@ -587,6 +839,7 @@ dialog::backdrop { background:rgb(10 28 45 / 52%) }
       card: card2,
       gpuTax,
       refund: input("refund").checked,
+      porterRefund: input("porterRefund").checked,
       gpuRefund: input("gpuRefund").checked
     };
   }
@@ -607,7 +860,7 @@ dialog::backdrop { background:rgb(10 28 45 / 52%) }
     render();
   }
   function sourceLinks(m) {
-    const [jp, kr] = m.group === "gpu" ? ["価格.com", "다나와"] : ["Apple", "Apple"];
+    const [jp, kr] = sources(m.group);
     return `<div class="refs">
     <a href="${m.jpLink}" target="_blank" rel="noreferrer">일본 ${jp} ↗</a>
     <a href="${m.krLink}" target="_blank" rel="noreferrer">한국 ${kr} ↗</a></div>`;
@@ -716,7 +969,7 @@ dialog::backdrop { background:rgb(10 28 45 / 52%) }
   el("settings").onclick = showSettings;
   el("close").onclick = () => dialog.close();
   el("options").onsubmit = el("options").onreset = applySettings;
-  for (const id of ["refund", "gpuRefund", "sort"]) el(id).onchange = render;
+  for (const id of ["refund", "porterRefund", "gpuRefund", "sort"]) el(id).onchange = render;
   var showTrend = initTrends(JSON.parse(el("price-history").textContent));
   initFilters();
   render();
